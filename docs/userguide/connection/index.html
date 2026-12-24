@@ -2606,7 +2606,7 @@
 <!-- V26.12 -->
 <h1 id="connection-configuration">Connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>The connection configuration screen sets up connections to databases (Oracle, SQL Server, MySQL, PostgreSQL and others), files (CSV, Excel, JSON, XML), Web Service/API and Salesforce.</p>
+<p>The "Connection Settings" screen sets up connections to databases (Oracle, SQL Server, MySQL, PostgreSQL and others), files (CSV, Excel, JSON, XML), Web Service / API and Salesforce.</p>
 <p>To open it, click "New Connection" on the "Connections" tab of the Home form, or click the edit icon in the list.</p>
 <h2 id="screen-layout">Screen layout</h2>
 <p><img alt="Layout of the connection configuration screen" src="../img/connection_overview.png" /></p>
@@ -2622,12 +2622,12 @@
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Basic information</td>
-<td style="text-align: left;">Sets the connection name, location, data type and so on.</td>
+<td style="text-align: left;">Sets the connection name, connection type, database type and so on.</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
 <td style="text-align: left;">Connection</td>
-<td style="text-align: left;">Enter the connection information for the selected data type. The contents differ by data type.</td>
+<td style="text-align: left;">Enter the connection information for the selected type. The contents differ by type.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
@@ -2673,61 +2673,68 @@
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Location</td>
-<td style="text-align: left;">Select the type of destination (see the table below).</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Select how to connect to the destination (see the table below).</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">Data Type</td>
-<td style="text-align: left;">Select the database type or file format. The available values depend on the location. When you select one, the "Connection" area is displayed.</td>
+<td style="text-align: left;">Database Type / File Format / Type / Service</td>
+<td style="text-align: left;">Select the type of the destination. The item name and the available values depend on the connection type (see the table below). When you select one, the "Connection" area is displayed.</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
 <td style="text-align: left;">Show passwords and secrets</td>
-<td style="text-align: left;">Shows or hides passwords and API keys on this screen (see <a href="#passwordvisibility">Show or hide passwords</a>).</td>
+<td style="text-align: left;">Shows or hides values such as passwords, API keys and private keys on this screen (see <a href="#passwordvisibility">Show or hide passwords</a>).</td>
 </tr>
 </tbody>
 </table>
-<p>The locations and the data types you can select are as follows.</p>
+<p>The item name and the available values for each connection type are as follows.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Location</th>
-<th style="text-align: left;">Data Type</th>
+<th style="text-align: left;">Connection Type</th>
+<th style="text-align: left;">Item name</th>
+<th style="text-align: left;">Available values</th>
 <th style="text-align: left;">Details</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Local Database</td>
-<td style="text-align: left;">Oracle, SQLServer, MySQL, PostgreSQL, DB2, ODBC</td>
+<td style="text-align: left;">Direct Connection</td>
+<td style="text-align: left;">Database Type</td>
+<td style="text-align: left;">Oracle, SQL Server, MySQL, PostgreSQL, DB2, ODBC</td>
 <td style="text-align: left;"><a href="../connectionoracle/">Oracle</a>, <a href="../connectionsqlserver/">SQL Server</a>, <a href="../connectionmysql/">MySQL</a>, <a href="../connectionpostgre/">PostgreSQL</a>, <a href="../connectiondb2/">DB2</a>, <a href="../connectionodbc/">ODBC</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">File</td>
+<td style="text-align: left;">File Format</td>
 <td style="text-align: left;">CSV, Excel, JSON, XML</td>
 <td style="text-align: left;"><a href="../connectionfile/">File</a></td>
 </tr>
 <tr>
-<td style="text-align: left;">Web Service/API</td>
+<td style="text-align: left;">Web Service / API</td>
+<td style="text-align: left;">Type</td>
 <td style="text-align: left;">CSV, Excel, JSON, XML, OData</td>
 <td style="text-align: left;"><a href="../connectionwebserviceapi/">WEB Service/API/OData</a></td>
 </tr>
 <tr>
-<td style="text-align: left;">Remote Database (Via SDI Gateway Service)</td>
-<td style="text-align: left;">Oracle, SQLServer, MySQL, PostgreSQL</td>
+<td style="text-align: left;">Remote Database (via SDI Gateway Service)</td>
+<td style="text-align: left;">Database Type</td>
+<td style="text-align: left;">Oracle, SQL Server, MySQL, PostgreSQL</td>
 <td style="text-align: left;"><a href="../connectionsdiservice/">Remote database</a></td>
 </tr>
 <tr>
 <td style="text-align: left;">SaaS</td>
+<td style="text-align: left;">Service</td>
 <td style="text-align: left;">Salesforce</td>
 <td style="text-align: left;"><a href="../connectionsalesforce/">Salesforce</a></td>
 </tr>
 </tbody>
 </table>
 <h2 id="passwordvisibility">Show or hide passwords</h2>
-<p>"Show passwords and secrets" shows or hides values such as passwords and API keys on this screen. Values are hidden initially. The visibility state is not saved and returns to hidden when the screen is opened again.</p>
+<p>"Show passwords and secrets" shows or hides values such as passwords, API keys and private keys on this screen. Values are hidden initially. The visibility state is not saved and returns to hidden when the screen is opened again.</p>
 <p>If <a href="../studioauthentication/">Studio startup password authentication</a> is enabled, you are asked for the authentication password each time you show the values. If you cancel the confirmation, the values stay hidden.</p>
+<p>If saved credentials cannot be decrypted, their fields are shown empty. If you change only the connection name, description or group and save, the saved credentials are kept as they are.</p>
 <p>The same toggle is also available in Mail Settings. For ZIP attachments in mappings, see <a href="../mappingadvancedsettings/#mail-password-visibility">ZIP password visibility</a>. After checking the values, hide them again before sharing or capturing the screen.</p>
 
 

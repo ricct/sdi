@@ -1130,6 +1130,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#credential-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to enter credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#filesystem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1188,7 +1199,7 @@
   <a href="#gcpcs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GCP Cloud Storage
+        Google Cloud Storage
       
     </span>
   </a>
@@ -2598,6 +2609,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#credential-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to enter credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#filesystem" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2656,7 +2678,7 @@
   <a href="#gcpcs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GCP Cloud Storage
+        Google Cloud Storage
       
     </span>
   </a>
@@ -2695,7 +2717,7 @@
 <h1 id="csv-excel-json-xml-file-connection-configuration">CSV, Excel, JSON, XML file connection configuration</h1>
 <h2 id="overview">Overview</h2>
 <p>You can import data from CSV, Excel, JSON and XML files and output data to these files.</p>
-<p>Select "File" as the location in <a href="../connection/">Connection configuration</a>, select the file format in Data Type and the file location in Storage Type.</p>
+<p>Select "File" as the connection type in <a href="../connection/">Connection configuration</a>, select the file format in "File Format" and the file location in "Storage Type".</p>
 <p><img alt="File connection: basic settings" src="../img/connection_file_overview.png" /></p>
 <table>
 <thead>
@@ -2708,7 +2730,7 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Data Type</td>
+<td style="text-align: left;">File Format</td>
 <td style="text-align: left;">Select the file format from CSV, Excel, JSON and XML.</td>
 </tr>
 <tr>
@@ -2748,8 +2770,8 @@
 <td style="text-align: left;">Oracle Cloud Infrastructure Object Storage</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#gcpcs">GCP Cloud Storage</a></td>
-<td style="text-align: left;">Google Cloud Storage</td>
+<td style="text-align: left;"><a href="#gcpcs">Google Cloud Storage</a></td>
+<td style="text-align: left;">Object storage of Google Cloud</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="#azurebs">Azure Blob Storage</a></td>
@@ -2759,7 +2781,36 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">File locations and access rights</p>
-<p>Mappings are run by the Worker Agent (Windows service). The OS user who uses Studio and the service account of the Worker Agent are usually different. Put folders, key files and credential files where both users can access them.</p>
+<p>Mappings are run by the Worker Agent (Windows service). The OS user who uses Studio and the service account of the Worker Agent are usually different. Put folders, key files and credential files where both users can access them.<br>For SFTP, AWS S3, OCI Object Storage and Google Cloud Storage, you can also enter the contents of the key or credentials directly in the connection settings (see <a href="#credential-input">How to enter credentials</a>). In that case, you do not need to place the files.</p>
+</div>
+<h2 id="credential-input">How to enter credentials</h2>
+<p>Specify the SFTP private key and the credentials of AWS S3, OCI Object Storage and Google Cloud Storage in one of the following ways.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input method</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">File Path</td>
+<td style="text-align: left;">Specifies the location of the credential file. The file is read when connecting.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Enter Contents</td>
+<td style="text-align: left;">Paste the contents of the credential file into the input field. The contents are encrypted and saved in the connection settings. After saving, the original file is not used.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Connections created in Ver 26.12.17 or earlier can be used as they are, as "File Path".</li>
+<li>The pasted contents are masked with <code>*</code>. To check them, turn on "<a href="../connection/#passwordvisibility">Show passwords and secrets</a>".</li>
+<li>If you switch the input method and save, the values of the method no longer used are removed from the settings.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Moving and backing up settings</p>
+<p>Credentials saved with "Enter Contents" are not included when you <a href="../settingspackage/#export">export configurations</a>. After importing into another environment, enter them again. <a href="../settingspackage/#backup">Backups</a> include them in encrypted form.</p>
 </div>
 <h2 id="filesystem">File System</h2>
 <p><img alt="File connection: File System" src="../img/connection_file_filesystem.png" /></p>
@@ -2774,8 +2825,8 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">File Directory</td>
-<td style="text-align: left;">Enter the folder where the files are located. Click "..." to select a folder.</td>
+<td style="text-align: left;">Folder Path</td>
+<td style="text-align: left;">Enter the folder where the files are located. Click "…" to select a folder.</td>
 </tr>
 </tbody>
 </table>
@@ -2802,12 +2853,12 @@
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">FTP Host</td>
+<td style="text-align: left;">Host</td>
 <td style="text-align: left;">Enter the host name or IP address of the FTP server.</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">FTP Port</td>
+<td style="text-align: left;">Port</td>
 <td style="text-align: left;">Enter the port number of the FTP server. The default is <code>21</code>.</td>
 </tr>
 <tr>
@@ -2834,41 +2885,50 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
+<td style="text-align: left;">Host</td>
+<td style="text-align: left;">Enter the host name or IP address of the SFTP server.</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Port</td>
+<td style="text-align: left;">Enter the port number of the SFTP server. The default is <code>22</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Folder</td>
+<td style="text-align: left;">Enter the folder where the files are located. The default is <code>.</code> (the folder at login).</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
 <td style="text-align: left;">User ID</td>
 <td style="text-align: left;">Enter the user name for logging in to the SFTP server.</td>
 </tr>
 <tr>
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">Private key file</td>
-<td style="text-align: left;">Select this for key authentication and specify the private key file. Click "..." to select a file.</td>
-</tr>
-<tr>
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">Key PassPhrase</td>
-<td style="text-align: left;">Enter the passphrase of the private key file. Leave it blank if no passphrase is set. Available when "Private key file" is selected.</td>
-</tr>
-<tr>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">Password</td>
-<td style="text-align: left;">Select this for password authentication and enter the password.</td>
-</tr>
-<tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">SFTP Host</td>
-<td style="text-align: left;">Enter the host name or IP address of the SFTP server.</td>
+<td style="text-align: left;">Authentication</td>
+<td style="text-align: left;">Select "Private Key" or "Password". The fields below change according to your selection.</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">SFTP Port</td>
-<td style="text-align: left;">Enter the port number of the SFTP server. The default is <code>22</code>.</td>
+<td style="text-align: left;">Key Input Method</td>
+<td style="text-align: left;">For "Private Key", select "File Path" or "Enter Contents" (see <a href="#credential-input">How to enter credentials</a>).</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
-<td style="text-align: left;">Folder</td>
-<td style="text-align: left;">Enter the folder where the files are located. The default is <code>.</code> (the folder at login).</td>
+<td style="text-align: left;">Private Key File</td>
+<td style="text-align: left;">For "File Path", specify the private key file. Click "…" to select a file.</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Key Passphrase</td>
+<td style="text-align: left;">Enter the passphrase of the private key. Leave it blank if no passphrase is set.</td>
 </tr>
 </tbody>
 </table>
+<p>If you select "Enter Contents" in "Key Input Method", "Private Key Contents" is displayed instead of "Private Key File". Open the private key file in a text editor and paste everything from the first line, <code>-----BEGIN</code>, to the last line, <code>-----END</code>.</p>
+<p><img alt="File connection: SFTP (Enter Contents)" src="../img/connection_file_sftp_contents.png" /></p>
+<p>If you select "Password" in "Authentication", the "Password" field is displayed. Enter the password for logging in to the SFTP server.</p>
+<p><img alt="File connection: SFTP (Password)" src="../img/connection_file_sftp_password.png" /></p>
 <h2 id="awss3">AWS S3</h2>
 <p><img alt="File connection: AWS S3" src="../img/connection_file_awss3.png" /></p>
 <table>
@@ -2882,26 +2942,33 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Credentials File</td>
-<td style="text-align: left;">Specify the AWS credentials file (credentials). Click "..." to select a file.</td>
+<td style="text-align: left;">Credential Source</td>
+<td style="text-align: left;">Select "File Path" or "Enter Contents" (see <a href="#credential-input">How to enter credentials</a>).</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Profile</td>
-<td style="text-align: left;">Enter the profile name to use in the credentials file. Example: <code>default</code><br>The name is case-sensitive.</td>
+<td style="text-align: left;">Credentials File / Credentials File Contents</td>
+<td style="text-align: left;">For "File Path", specify the AWS credentials file (credentials). Click "…" to select a file.<br>For "Enter Contents", paste the contents of the credentials file.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">BucketName</td>
-<td style="text-align: left;">Enter the S3 bucket name.</td>
+<td style="text-align: left;">Profile</td>
+<td style="text-align: left;">Enter the profile name to use in the credentials. Example: <code>default</code><br>The name is case-sensitive.</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
+<td style="text-align: left;">Bucket Name</td>
+<td style="text-align: left;">Enter the S3 bucket name.</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
 <td style="text-align: left;">Folder</td>
 <td style="text-align: left;">Enter the folder (prefix) to use. Leave it blank to use the root.</td>
 </tr>
 </tbody>
 </table>
+<p>When you select "Enter Contents" in "Credential Source", the following screen is displayed.</p>
+<p><img alt="File connection: AWS S3 (Enter Contents)" src="../img/connection_file_awss3_contents.png" /></p>
 <p>The region of the destination is taken from <code>region</code> in the profile. Specify <code>region</code> for each profile.</p>
 <p>Example of a credentials file:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[default]</span>
@@ -2913,9 +2980,13 @@
 <span class="na">aws_secret_access_key</span><span class="o">=</span><span class="s">je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKEY</span>
 <span class="na">region</span><span class="o">=</span><span class="s">ap-northeast-1</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Profiles supported by \"Enter Contents\"</p>
+<p>Profiles that use access keys are supported. <code>aws_access_key_id</code>, <code>aws_secret_access_key</code> and <code>region</code> are required. <code>aws_session_token</code> is optional.<br>For profiles that use an IAM role, IAM Identity Center (SSO) or an external process, use "File Path".</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A credentials file in the AWS default location (<code>.aws</code> under the user folder) may not be accessible to the Worker Agent. Put it in a folder that both users can access.<br>Reference: <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html" target="_blank">Configuration and credential file settings in the AWS CLI</a></p>
+<p>A credentials file in the AWS default location (<code>.aws</code> under the user folder) may not be accessible to the Worker Agent. With "File Path", put it in a folder that both users can access.<br>Reference: <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html" target="_blank">Configuration and credential file settings in the AWS CLI</a></p>
 </div>
 <h2 id="ocios">OCI Object Storage</h2>
 <p><img alt="File connection: OCI Object Storage" src="../img/connection_file_ocios.png" /></p>
@@ -2930,26 +3001,31 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Configuration File</td>
-<td style="text-align: left;">Specify the OCI configuration file (config). Click "..." to select a file.</td>
+<td style="text-align: left;">Credential Source</td>
+<td style="text-align: left;">Select "File Path" or "Enter Contents" (see <a href="#credential-input">How to enter credentials</a>).</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
+<td style="text-align: left;">Configuration File</td>
+<td style="text-align: left;">Specify the OCI configuration file (config). Click "…" to select a file.</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
 <td style="text-align: left;">Profile</td>
 <td style="text-align: left;">Enter the profile name to use in the configuration file. Example: <code>default</code><br>The name is case-sensitive.</td>
 </tr>
 <tr>
-<td style="text-align: left;">3</td>
+<td style="text-align: left;">4</td>
 <td style="text-align: left;">Namespace</td>
 <td style="text-align: left;">Enter the Object Storage namespace.</td>
 </tr>
 <tr>
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">BucketName</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Bucket Name</td>
 <td style="text-align: left;">Enter the bucket name.</td>
 </tr>
 <tr>
-<td style="text-align: left;">5</td>
+<td style="text-align: left;">6</td>
 <td style="text-align: left;">Folder</td>
 <td style="text-align: left;">Enter the folder (prefix) to use. Leave it blank to use the root.</td>
 </tr>
@@ -2969,12 +3045,32 @@
 <span class="na">region</span><span class="o">=</span><span class="s">ap-tokyo-1</span>
 <span class="na">key_file</span><span class="o">=</span><span class="s">C:\keys\oci\test_2.pem</span>
 </code></pre></div>
+<p>If you select "Enter Contents" in "Credential Source", the following two fields are displayed instead of "Configuration File". Enter both.</p>
+<p><img alt="File connection: OCI Object Storage (Enter Contents)" src="../img/connection_file_ocios_contents.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Configuration File Contents</td>
+<td style="text-align: left;">Paste the contents of the configuration file (config). The profile to use must contain <code>tenancy</code>, <code>user</code>, <code>fingerprint</code> and <code>region</code>. <code>key_file</code> is not used.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Private Key (PEM)</td>
+<td style="text-align: left;">Paste the contents of the private key (PEM format) of the API key. If the private key has a passphrase, specify <code>pass_phrase</code> in the profile of the configuration file.</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A configuration file in the OCI default location (<code>.oci</code> under the user folder) may not be accessible to the Worker Agent. Put the configuration file and the private key specified in <code>key_file</code> in a folder that both users can access.<br>Reference: <a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdkconfig.htm" target="_blank">SDK and CLI Configuration File</a></p>
+<p>A configuration file in the OCI default location (<code>.oci</code> under the user folder) may not be accessible to the Worker Agent. With "File Path", put the configuration file and the private key specified in <code>key_file</code> in a folder that both users can access.<br>Reference: <a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdkconfig.htm" target="_blank">SDK and CLI Configuration File</a></p>
 </div>
-<h2 id="gcpcs">GCP Cloud Storage</h2>
-<p><img alt="File connection: GCP Cloud Storage" src="../img/connection_file_gcpcs.png" /></p>
+<h2 id="gcpcs">Google Cloud Storage</h2>
+<p><img alt="File connection: Google Cloud Storage" src="../img/connection_file_gcpcs.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2986,24 +3082,31 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Configuration File</td>
-<td style="text-align: left;">Specify the service account key (JSON file) used for authentication. Click "..." to select a file.</td>
+<td style="text-align: left;">Credential Source</td>
+<td style="text-align: left;">Select "File Path" or "Enter Contents" (see <a href="#credential-input">How to enter credentials</a>).</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">BucketName</td>
-<td style="text-align: left;">Enter the Cloud Storage bucket name.</td>
+<td style="text-align: left;">Credentials File (JSON) / Service Account JSON</td>
+<td style="text-align: left;">For "File Path", specify the service account key (JSON file) used for authentication. Click "…" to select a file.<br>For "Enter Contents", paste the entire JSON of the service account key. Leave the <code>\n</code> sequences in <code>private_key</code> as they are.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
+<td style="text-align: left;">Bucket Name</td>
+<td style="text-align: left;">Enter the Cloud Storage bucket name.</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
 <td style="text-align: left;">Folder</td>
-<td style="text-align: left;">Enter the folder (prefix) to use. Leave it blank to use the root.</td>
+<td style="text-align: left;">Enter the folder (prefix) to use. Required. To use the root, enter <code>/</code>.</td>
 </tr>
 </tbody>
 </table>
+<p>When you select "Enter Contents" in "Credential Source", the following screen is displayed.</p>
+<p><img alt="File connection: Google Cloud Storage (Enter Contents)" src="../img/connection_file_gcpcs_contents.png" /></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Put the service account key in a folder that both users can access. Grant the service account the appropriate permissions on the target bucket (Storage Object Viewer, Storage Object Admin and so on).</p>
+<p>With "File Path", put the service account key in a folder that both users can access. Grant the service account the appropriate permissions on the target bucket (Storage Object Viewer, Storage Object Admin and so on).</p>
 </div>
 <h2 id="azurebs">Azure Blob Storage</h2>
 <p><img alt="File connection: Azure Blob Storage" src="../img/connection_file_azurebs.png" /></p>

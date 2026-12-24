@@ -2031,6 +2031,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption method for credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#setting-and-changing-the-customer-managed-key" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2672,6 +2683,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encryption method for credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#setting-and-changing-the-customer-managed-key" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2928,7 +2950,7 @@
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To operate a child tenant from the CLI, specify the tenant. For details, see <a href="../sdicli/#tenant">SDI command-line interface (CLI)</a>.</p>
+<p>To run a mapping of a child tenant from the CLI, specify the tenant. For details, see <a href="../sdicli/#tenant">SDI command-line interface (CLI)</a>.</p>
 </div>
 <h2 id="managementkeys">Sensitive Data Encryption</h2>
 <table>
@@ -2953,6 +2975,31 @@
 </tbody>
 </table>
 <p>A customer-managed key is 16 to 128 characters long and case-sensitive. The key cannot be viewed on the screen later, so copy it when you generate or enter it, and store it according to your organization's storage procedures.</p>
+<h3 id="encryption">Encryption method for credentials</h3>
+<p>Passwords and credentials in connections, Mail Settings and other settings are saved in encrypted form. The encryption method is determined for each config folder.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Version that created the config folder</th>
+<th style="text-align: left;">Encryption method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ver 26.12.20 or later</td>
+<td style="text-align: left;">AES-256-GCM</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ver 26.12.17 or earlier</td>
+<td style="text-align: left;">The previous encryption method. You can keep using the folder after an upgrade. Connections that you add later also use the same method.</td>
+</tr>
+</tbody>
+</table>
+<p>Upgrading SDI or changing the management key does not change the encryption method.</p>
+<div class="admonition warning">
+<p class="admonition-title">Sharing with earlier versions</p>
+<p>A config folder newly created in Ver 26.12.20 or later cannot be used in Ver 26.12.17 or earlier. To share it among multiple machines, update Studio, Worker and CLI on all machines before you create the config folder.<br>If an earlier version shows "ClientId has an invalid or unsupported protection format." when opening the folder, update SDI and open the folder again.</p>
+</div>
 <h3 id="setting-and-changing-the-customer-managed-key">Setting and changing the customer-managed key</h3>
 <p>Clicking "Change key..." opens the "Credential protection" screen.</p>
 <p><img alt="Credential protection screen" src="../img/managementkey.png" /></p>
@@ -2993,7 +3040,7 @@
 <tr>
 <td style="text-align: left;">6</td>
 <td style="text-align: left;">Generate</td>
-<td style="text-align: left;">Generates a key automatically and sets it in the new key and confirmation fields.</td>
+<td style="text-align: left;">Generates a 44-character key automatically and sets it in the new key and confirmation fields.</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>

@@ -948,7 +948,7 @@
   <a href="#odp-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ODP Connection String
+        Connection String
       
     </span>
   </a>
@@ -963,6 +963,56 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Cloud Wallet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wallet-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallet Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZIP File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-encrypted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted in SDI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2568,7 +2618,7 @@
   <a href="#odp-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ODP Connection String
+        Connection String
       
     </span>
   </a>
@@ -2583,6 +2633,56 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Cloud Wallet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wallet-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wallet Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZIP File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-encrypted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encrypted in SDI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wallet-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2606,12 +2706,12 @@
 <!-- V26.12 -->
 <h1 id="oracle-connection-configuration">Oracle connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>To connect to Oracle directly, select "Local Database" as the location and "Oracle" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
-<p>Select the connection method in "Connection Type" from the following three.</p>
+<p>To connect to Oracle directly, select "Direct Connection" as the connection type and "Oracle" as the database type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>In "Connection Method", select one of the following three.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Type</th>
+<th style="text-align: left;">Connection Method</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -2621,12 +2721,12 @@
 <td style="text-align: left;">Connects by entering the host name, port number and SID or Service Name.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#odp-connection-string">ODP Connection String</a></td>
+<td style="text-align: left;"><a href="#odp-connection-string">Connection String</a></td>
 <td style="text-align: left;">Connects by entering an ODP.NET connection string directly.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><a href="#cloud-wallet">Cloud Wallet</a></td>
-<td style="text-align: left;">Connects to Oracle Autonomous Database and others by using a wallet file.</td>
+<td style="text-align: left;">Connects to Oracle Autonomous Database and others by using an Oracle Cloud wallet.</td>
 </tr>
 </tbody>
 </table>
@@ -2643,27 +2743,27 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">User Name</td>
+<td style="text-align: left;">User ID</td>
 <td style="text-align: left;">Enter the user name for logging in to Oracle.</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">User Password</td>
+<td style="text-align: left;">Password</td>
 <td style="text-align: left;">Enter the password for logging in to Oracle.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Connection Method</td>
 <td style="text-align: left;">Select "Basic".</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Oracle Host</td>
+<td style="text-align: left;">Host</td>
 <td style="text-align: left;">Enter the host name or IP address of Oracle.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Oracle Port</td>
+<td style="text-align: left;">Port</td>
 <td style="text-align: left;">Enter the Oracle port number. The default is 1521.</td>
 </tr>
 <tr>
@@ -2693,9 +2793,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="odp-connection-string">ODP Connection String</h2>
+<h2 id="odp-connection-string">Connection String</h2>
 <p>SDI connects to Oracle by using ODP.NET. With this method, you enter an ODP.NET connection string directly.</p>
-<p><img alt="Oracle connection: ODP Connection String" src="../img/connection_oracle_url.png" /></p>
+<p><img alt="Oracle connection: Connection String" src="../img/connection_oracle_url.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2707,23 +2807,23 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">Select "ODP Connection String".</td>
+<td style="text-align: left;">Connection Method</td>
+<td style="text-align: left;">Select "Connection String".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">ODP Connection String</td>
+<td style="text-align: left;">Connection String</td>
 <td style="text-align: left;">Enter the connection string. An example is shown in the input field.</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Do not include the user name and password in the connection string. Enter them in "User Name" and "User Password".</p>
+<p>Do not include the user name and password in the connection string. Enter them in "User ID" and "Password".</p>
 </div>
-<p>"User Name", "User Password", "Default Schema", "Login Script" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>.</p>
+<p>"User ID", "Password", "Default Schema", "Login Script" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>.</p>
 <h2 id="cloud-wallet">Cloud Wallet</h2>
-<p>With this method, you connect by using a wallet file.</p>
+<p>With this method, you connect to Oracle Autonomous Database and others by using a wallet downloaded from Oracle Cloud.</p>
 <p><img alt="Oracle connection: Cloud Wallet" src="../img/connection_oracle_wallet.png" /></p>
 <table>
 <thead>
@@ -2736,22 +2836,79 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Connection Method</td>
 <td style="text-align: left;">Select "Cloud Wallet".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Wallet File Directory</td>
-<td style="text-align: left;">Specify the folder that contains the wallet file. If it is a ZIP file, extract it and specify the extracted folder. You can select the folder with "...".</td>
+<td style="text-align: left;">Wallet Source</td>
+<td style="text-align: left;">Select how to provide the wallet (see the table below). For a new connection, "ZIP File" is selected.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Service</td>
-<td style="text-align: left;">Enter a TNS name defined in <code>tnsnames.ora</code>, or a connect descriptor.</td>
+<td style="text-align: left;">Wallet ZIP File / Wallet ZIP / Wallet Folder</td>
+<td style="text-align: left;">Specify the wallet. The item name and the input method depend on "Wallet Source".</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Service Name</td>
+<td style="text-align: left;">Select the service name used for the connection. The candidates are read from <code>tnsnames.ora</code> in the wallet. If there is only one candidate, it is selected automatically.</td>
 </tr>
 </tbody>
 </table>
-<p>"User Name", "User Password", "Default Schema", "Login Script" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>.</p>
+<p>"User ID", "Password", "Default Schema", "Login Script" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>.</p>
+<h3 id="wallet-source">Wallet Source</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Wallet Source</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Suitable for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="#wallet-zip">ZIP File</a></td>
+<td style="text-align: left;">Saves the location of the ZIP file and reads the file when connecting. You do not need to extract it.</td>
+<td style="text-align: left;">Managing the wallet file in one place</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#wallet-encrypted">Encrypted in SDI</a></td>
+<td style="text-align: left;">Encrypts the contents of the ZIP file and saves them in the connection settings. After the import, the original ZIP file is not used.</td>
+<td style="text-align: left;">Not keeping the wallet file on the machines that run mappings</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="#wallet-folder">Folder</a></td>
+<td style="text-align: left;">Refers to the folder where the ZIP file was extracted.</td>
+<td style="text-align: left;">Using a wallet that is already extracted</td>
+</tr>
+</tbody>
+</table>
+<p>Connections created in Ver 26.12.17 or earlier can be used as they are, as "Folder".</p>
+<h3 id="wallet-zip">ZIP File</h3>
+<p>In "Wallet ZIP File", specify the path of the ZIP file downloaded from Oracle Cloud. Click "…" to select a file. Then select the "Service Name" from the candidates.</p>
+<p>Put the ZIP file where both the OS user who uses Studio and the service account of the Worker Agent can read it. In a cluster configuration, every node must be able to read it with the same path.</p>
+<p>To update the wallet, replace the ZIP file at the same path. The updated wallet is used from the next new connection.</p>
+<h3 id="wallet-encrypted">Encrypted in SDI</h3>
+<p><img alt="Oracle connection: Encrypted in SDI" src="../img/connection_oracle_wallet_encrypted.png" /></p>
+<ol>
+<li>Click "Import ZIP…" and select the ZIP file downloaded from Oracle Cloud. After the import, "Registered" is displayed.</li>
+<li>Select the "Service Name" from the candidates.</li>
+<li>Click "Save".</li>
+</ol>
+<p>To update the wallet, click "Replace…", select the new ZIP file, and save. If the new wallet contains the same service name, the selection is kept. If not, select the service name again.</p>
+<h3 id="wallet-folder">Folder</h3>
+<p><img alt="Oracle connection: Folder" src="../img/connection_oracle_wallet_folder.png" /></p>
+<p>In "Wallet Folder", specify the folder where the ZIP file was extracted. Click "…" to select a folder.</p>
+<p>You can select the "Service Name" from the candidates or type it. Put the folder where both the OS user who uses Studio and the service account of the Worker Agent can access it.</p>
+<div class="admonition note">
+<p class="admonition-title">Supported ZIP files</p>
+<p>With "ZIP File" and "Encrypted in SDI", use the ZIP file downloaded from Oracle Cloud as it is. <code>cwallet.sso</code> and <code>tnsnames.ora</code> must be at the root of the ZIP file. You cannot use a ZIP file that was created again by compressing the folder itself, or one whose <code>tnsnames.ora</code> refers to an external file (<code>IFILE</code>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Moving and backing up settings</p>
+<p>A wallet saved with "Encrypted in SDI" is not included when you <a href="../settingspackage/#export">export configurations</a>. After importing into another environment, register the ZIP file again. <a href="../settingspackage/#backup">Backups</a> include it in encrypted form.</p>
+</div>
 
 
 

@@ -1032,7 +1032,7 @@
   <a href="#postgresql-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PostgreSQL Connection String
+        Connection String
       
     </span>
   </a>
@@ -2557,7 +2557,7 @@
   <a href="#postgresql-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PostgreSQL Connection String
+        Connection String
       
     </span>
   </a>
@@ -2584,12 +2584,12 @@
 <!-- V26.12 -->
 <h1 id="postgresql-connection-configuration">PostgreSQL connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>To connect to PostgreSQL directly, select "Local Database" as the location and "PostgreSQL" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
-<p>Select the connection method in "Connection Type" from the following two.</p>
+<p>To connect to PostgreSQL directly, select "Direct Connection" as the connection type and "PostgreSQL" as the database type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>In "Connection Method", select one of the following two.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Type</th>
+<th style="text-align: left;">Connection Method</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -2599,7 +2599,7 @@
 <td style="text-align: left;">Connects by specifying the host name, port number and database name.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#postgresql-connection-string">PostgreSQL Connection String</a></td>
+<td style="text-align: left;"><a href="#postgresql-connection-string">Connection String</a></td>
 <td style="text-align: left;">Connects by entering a connection string directly.</td>
 </tr>
 </tbody>
@@ -2627,22 +2627,22 @@
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Connection Method</td>
 <td style="text-align: left;">Select "Basic".</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">PostgreSQL Host</td>
+<td style="text-align: left;">Host</td>
 <td style="text-align: left;">Enter the host name or IP address of the PostgreSQL server.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">PostgreSQL Port</td>
+<td style="text-align: left;">Port</td>
 <td style="text-align: left;">Enter the PostgreSQL port number. The default is <code>5432</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Database Name</td>
 <td style="text-align: left;">Enter the name of the database to connect to.</td>
 </tr>
 <tr>
@@ -2657,9 +2657,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="postgresql-connection-string">PostgreSQL Connection String</h2>
+<h2 id="postgresql-connection-string">Connection String</h2>
 <p>SDI connects to PostgreSQL by using Npgsql. With this method, you enter an NpgsqlConnection connection string directly.</p>
-<p><img alt="PostgreSQL connection: PostgreSQL Connection String" src="../img/connection_postgre_connectionstring.png" /></p>
+<p><img alt="PostgreSQL connection: Connection String" src="../img/connection_postgre_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2671,12 +2671,12 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">Select "PostgreSQL Connection String".</td>
+<td style="text-align: left;">Connection Method</td>
+<td style="text-align: left;">Select "Connection String".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">PostgreSQL Connection String</td>
+<td style="text-align: left;">Connection String</td>
 <td style="text-align: left;">Enter the connection string. An example (<code>Server=postgrehost; Port=5432;Database=sample;</code>) is shown in the input field.<br>Reference: <a href="https://www.npgsql.org/doc/connection-string-parameters.html" target="_blank">Npgsql Connection String Parameters</a></td>
 </tr>
 </tbody>

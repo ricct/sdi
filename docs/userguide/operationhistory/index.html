@@ -2629,7 +2629,7 @@
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Status</td>
-<td style="text-align: left;">Shows only the log entries with the specified status. If blank, all entries are shown.<br><img alt="" src="../img/processing.png" width="16" /> Running<br><img alt="" src="../img/succeeded.png" width="16" /> Succeeded<br><img alt="" src="../img/warning-16.png" width="16" /> Warning (the task succeeded, but an error occurred in the processing after completion)<br><img alt="" src="../img/failed.png" width="16" /> Failed</td>
+<td style="text-align: left;">Shows only the log entries with the specified status. If blank, all entries are shown.<br><img alt="" src="../img/processing.png" width="16" /> Running<br><img alt="" src="../img/succeeded.png" width="16" /> Succeeded<br><img alt="" src="../img/warning-16.png" width="16" /> Warning (the task succeeded, but an error occurred in the processing after completion, such as a mail notification)<br><img alt="" src="../img/failed.png" width="16" /> Failed</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
@@ -2697,6 +2697,7 @@
 <p class="admonition-title">Tip</p>
 <p>To keep checking a particular entry, turn "Auto Refresh" off. The selected row does not move when new entries are added.</p>
 </div>
+<p>If the status is Warning, check the results of the transfer and the mail separately on the log details screen. If only the mail failed, the data transfer has completed. For details, see <a href="../mappingadvancedsettings/#mail-behavior">Attachments and sending</a>.</p>
 <p>If a Web API mapping transferred 0 records, check for a warning on the log details screen. If the selected data was not in the response, a warning is recorded and the result is processed as 0 records. For details, see <a href="../mappingsource/#recordobjectpath">Identifying the target object</a>.</p>
 <h2 id="detail">Log details screen</h2>
 <p>Check the processing of a mapping task step by step.</p>

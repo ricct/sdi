@@ -1088,7 +1088,18 @@
   <a href="#odbc-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ODBC Connection String
+        Connection String
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bigquery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting to BigQuery
       
     </span>
   </a>
@@ -2557,7 +2568,18 @@
   <a href="#odbc-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ODBC Connection String
+        Connection String
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bigquery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting to BigQuery
       
     </span>
   </a>
@@ -2584,12 +2606,12 @@
 <!-- V26.12 -->
 <h1 id="odbc-connection-configuration">ODBC connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>To connect to a database through ODBC, select "Local Database" as the location and "ODBC" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
-<p>Select the connection method in "Connection Type" from the following two.</p>
+<p>To connect to a database through ODBC, select "Direct Connection" as the connection type and "ODBC" as the database type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>In "Connection Method", select one of the following two.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Type</th>
+<th style="text-align: left;">Connection Method</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -2599,7 +2621,7 @@
 <td style="text-align: left;">Connects by specifying an ODBC data source name (DSN).</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#odbc-connection-string">ODBC Connection String</a></td>
+<td style="text-align: left;"><a href="#odbc-connection-string">Connection String</a></td>
 <td style="text-align: left;">Connects by entering a connection string directly.</td>
 </tr>
 </tbody>
@@ -2631,7 +2653,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Connection Method</td>
 <td style="text-align: left;">Select "Basic".</td>
 </tr>
 <tr>
@@ -2651,9 +2673,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="odbc-connection-string">ODBC Connection String</h2>
+<h2 id="odbc-connection-string">Connection String</h2>
 <p>SDI connects to databases through ODBC by using <a href="https://learn.microsoft.com/en-us/dotnet/api/system.data.odbc" target="_blank">System.Data.Odbc</a>. With this method, you enter an OdbcConnection connection string directly.</p>
-<p><img alt="ODBC connection: ODBC Connection String" src="../img/connection_odbc_connectionstring.png" /></p>
+<p><img alt="ODBC connection: Connection String" src="../img/connection_odbc_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2665,12 +2687,12 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">Select "ODBC Connection String".</td>
+<td style="text-align: left;">Connection Method</td>
+<td style="text-align: left;">Select "Connection String".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">ODBC Connection String</td>
+<td style="text-align: left;">Connection String</td>
 <td style="text-align: left;">Enter the connection string. An example (<code>DSN=DSNNAME;</code>) is shown in the input field.<br>Reference: <a href="https://learn.microsoft.com/en-us/dotnet/api/system.data.odbc.odbcconnection.connectionstring" target="_blank">OdbcConnection.ConnectionString property</a></td>
 </tr>
 </tbody>
@@ -2680,6 +2702,42 @@
 <p>Do not include the user name and password in the connection string. Enter them in "User ID" and "Password". SDI adds the user name and password (<code>UID</code>, <code>PWD</code>) in front of the connection string you enter.</p>
 </div>
 <p>"User ID", "Password", "Default Schema" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>.</p>
+<h2 id="bigquery">Connecting to BigQuery</h2>
+<p>To connect to BigQuery, use the 64-bit <a href="https://docs.cloud.google.com/bigquery/docs/odbc-for-bigquery" target="_blank">ODBC Driver for BigQuery</a> provided by Google.</p>
+<ol>
+<li>Create a system DSN with the same name on every machine that runs Studio or the Worker Agent.</li>
+<li>To authenticate with a service account, select "Service Authentication" as the authentication method of the DSN, and specify the service account key (JSON file) in "Key File Path". Put the key file where both the OS user who uses Studio and the service account of the Worker Agent can read it.</li>
+<li>In "Catalog" of the DSN, specify the ID of the project used to run and bill queries.</li>
+<li>In "DSN" of the connection settings, enter the name of the DSN you created.</li>
+</ol>
+<p>Grant the following roles to the service account.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Target</th>
+<th style="text-align: left;">Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The project specified in "Catalog"</td>
+<td style="text-align: left;">BigQuery Job User</td>
+</tr>
+<tr>
+<td style="text-align: left;">The datasets to read</td>
+<td style="text-align: left;">BigQuery Data Viewer</td>
+</tr>
+</tbody>
+</table>
+<p>To refer to a table in another project, use the format <code>project_id.dataset.table</code> in the SQL.</p>
+<div class="admonition warning">
+<p class="admonition-title">Transaction setting</p>
+<p>BigQuery requires a session to use transactions and temporary tables. Turn off "Enable Transactions", or enable sessions in the DSN.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the projects shown in the DSN configuration screen differ from those in the Google Cloud console, check that the service account in <code>client_email</code> of the key file has permissions on the target project.</p>
+</div>
 
 
 

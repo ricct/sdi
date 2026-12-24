@@ -1116,7 +1116,7 @@
   <a href="#basic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic Authentication
+        Basic authentication
       
     </span>
   </a>
@@ -1127,19 +1127,19 @@
   <a href="#jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        OAuth 2.0
+        JSON Web Token authentication
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="OAuth 2.0">
+    <nav class="md-nav" aria-label="JSON Web Token authentication">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#grant-type-client-credentials" class="md-nav__link">
+  <a href="#grant-type-client_credentials" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant Type: Client Credentials
+        Grant type: client_credentials
       
     </span>
   </a>
@@ -1150,7 +1150,7 @@
   <a href="#grant-type-password" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant Type: Password
+        Grant type: password
       
     </span>
   </a>
@@ -1166,7 +1166,7 @@
   <a href="#apikey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API Key
+        API Key authentication
       
     </span>
   </a>
@@ -2629,7 +2629,7 @@
   <a href="#basic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic Authentication
+        Basic authentication
       
     </span>
   </a>
@@ -2640,19 +2640,19 @@
   <a href="#jwt" class="md-nav__link">
     <span class="md-ellipsis">
       
-        OAuth 2.0
+        JSON Web Token authentication
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="OAuth 2.0">
+    <nav class="md-nav" aria-label="JSON Web Token authentication">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#grant-type-client-credentials" class="md-nav__link">
+  <a href="#grant-type-client_credentials" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant Type: Client Credentials
+        Grant type: client_credentials
       
     </span>
   </a>
@@ -2663,7 +2663,7 @@
   <a href="#grant-type-password" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Grant Type: Password
+        Grant type: password
       
     </span>
   </a>
@@ -2679,7 +2679,7 @@
   <a href="#apikey" class="md-nav__link">
     <span class="md-ellipsis">
       
-        API Key
+        API Key authentication
       
     </span>
   </a>
@@ -2744,15 +2744,15 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">No Authentication</td>
+<td style="text-align: left;">Anonymous</td>
 <td style="text-align: left;">Connects without authentication.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#basic">Basic Authentication</a></td>
+<td style="text-align: left;"><a href="#basic">Basic</a></td>
 <td style="text-align: left;">Connects with Basic authentication using a user name and password.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#jwt">OAuth 2.0</a></td>
+<td style="text-align: left;"><a href="#jwt">JSON Web Token</a></td>
 <td style="text-align: left;">Obtains an access token from a token endpoint and sends it as a Bearer token.</td>
 </tr>
 <tr>
@@ -2766,7 +2766,7 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 <p>Digest authentication was removed in Ver. 26.1.2.</p>
 </div>
 <h2 id="basic-settings">Basic settings</h2>
-<p>Select "Web Service / API" as the connection type in <a href="../connection/">Connection configuration</a>.</p>
+<p>Select "Web Service/API" as the location in <a href="../connection/">Connection configuration</a>.</p>
 <p><img alt="Web Service/API connection: basic settings" src="../img/connection_file_webserviceapi.png" /></p>
 <table>
 <thead>
@@ -2779,7 +2779,7 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Type</td>
+<td style="text-align: left;">Data Type</td>
 <td style="text-align: left;">Select the format of the data to receive from CSV, Excel, JSON, XML and OData.</td>
 </tr>
 <tr>
@@ -2790,12 +2790,12 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 <tr>
 <td style="text-align: left;">3</td>
 <td style="text-align: left;">Authentication</td>
-<td style="text-align: left;">Select the authentication method. If you select anything other than "No Authentication", fields for the credentials are displayed below.</td>
+<td style="text-align: left;">Select the authentication method. If you select anything other than Anonymous, fields for the credentials are displayed below.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="basic">Basic Authentication</h2>
-<p><img alt="Web Service/API connection: Basic Authentication" src="../img/connection_file_webserviceapi_basic.png" /></p>
+<h2 id="basic">Basic authentication</h2>
+<p><img alt="Web Service/API connection: Basic authentication" src="../img/connection_file_webserviceapi_basic.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2817,9 +2817,9 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 </tr>
 </tbody>
 </table>
-<h2 id="jwt">OAuth 2.0</h2>
-<h3 id="grant-type-client-credentials">Grant Type: Client Credentials</h3>
-<p><img alt="Web Service/API connection: OAuth 2.0 (Client Credentials)" src="../img/connection_file_webserviceapi_jwt.png" /></p>
+<h2 id="jwt">JSON Web Token authentication</h2>
+<h3 id="grant-type-client_credentials">Grant type: client_credentials</h3>
+<p><img alt="Web Service/API connection: JSON Web Token (client_credentials)" src="../img/connection_file_webserviceapi_jwt.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2831,8 +2831,8 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Grant Type</td>
-<td style="text-align: left;">Select how to obtain the access token.<br>Client Credentials: Obtains it with a Client ID and Client Secret (<code>client_credentials</code>).<br>Password: Obtains it with a user name and password (<code>password</code>).</td>
+<td style="text-align: left;">Grant type</td>
+<td style="text-align: left;">Select how to obtain the access token.<br>client_credentials: Obtains it with a Client ID and Client Secret.<br>password: Obtains it with a user name and password.</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -2846,19 +2846,19 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Client ID</td>
+<td style="text-align: left;">Client id</td>
 <td style="text-align: left;">Enter the Client ID of the application registered at the destination.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Client Secret</td>
+<td style="text-align: left;">Client secret</td>
 <td style="text-align: left;">Enter the secret that corresponds to the Client ID.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="grant-type-password">Grant Type: Password</h3>
-<p>When you select "Password", the "Username" and "Password" fields are displayed. "Client ID" and "Client Secret" become optional (they may be required, depending on the destination).</p>
-<p><img alt="Web Service/API connection: OAuth 2.0 (Password)" src="../img/connection_file_webserviceapi_jwt_password.png" /></p>
+<h3 id="grant-type-password">Grant type: password</h3>
+<p>When you select "password", the "Username" and "Password" fields are displayed. "Client id" and "Client secret" become optional (they may be required, depending on the destination).</p>
+<p><img alt="Web Service/API connection: JSON Web Token (password)" src="../img/connection_file_webserviceapi_jwt_password.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2880,8 +2880,8 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 </tr>
 </tbody>
 </table>
-<h2 id="apikey">API Key</h2>
-<p><img alt="Web Service/API connection: API Key" src="../img/connection_file_webserviceapi_apikey.png" /></p>
+<h2 id="apikey">API Key authentication</h2>
+<p><img alt="Web Service/API connection: API Key authentication" src="../img/connection_file_webserviceapi_apikey.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2893,7 +2893,7 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Header Name</td>
+<td style="text-align: left;">API Key Header Name</td>
 <td style="text-align: left;">Enter the name of the request header that carries the API key. The default is <code>x-api-key</code>. Change it to match the destination's specification.</td>
 </tr>
 <tr>
@@ -2904,7 +2904,7 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 </tbody>
 </table>
 <h2 id="connection-test">Connection test</h2>
-<p>When the type is CSV, Excel, JSON or XML, clicking "Test Connection" opens the "API Connection Test" screen. It sends a GET request to the specified URL and checks whether a successful response is returned. For OData, the test runs without opening this screen.</p>
+<p>When the data type is CSV, Excel, JSON or XML, clicking "Test Connection" opens the "API Connection Test" screen. It sends a GET request to the specified URL and checks whether a successful response is returned. For OData, the test runs without opening this screen.</p>
 <p><img alt="API Connection Test" src="../img/connection_webserviceapi_test.png" /></p>
 <table>
 <thead>
@@ -2946,12 +2946,12 @@ The supported protocols are <strong>REST and SOAP (HTTP)</strong> and <strong>OD
 <p class="admonition-title">Note</p>
 <ul>
 <li>If you test with a Health Check URL different from the Base URL, that URL is saved with the connection when you save it, and becomes the default next time.</li>
-<li>With an authentication method other than "No Authentication", the scheme, host name and port number of the Health Check URL must be the same as the Base URL. If they differ, the request is blocked to prevent credentials from leaking.</li>
+<li>With an authentication method other than Anonymous, the scheme, host name and port number of the Health Check URL must be the same as the Base URL. If they differ, the request is blocked to prevent credentials from leaking.</li>
 <li>The URL cannot contain a user name or password.</li>
 </ul>
 </div>
 <h2 id="headers-cookies-tokens">Headers, cookies and tokens</h2>
-<p>Custom headers set in Web Request Details are sent with GET and POST requests and with paging requests. If authentication is specified in the connection settings, it takes precedence over manually specified authentication headers. With "No Authentication", a manually specified <code>Authorization</code> header can be used. Invalid headers cause an error.</p>
+<p>Custom headers set in Web Request Details are sent with GET and POST requests and with paging requests. If authentication is specified in the connection settings, it takes precedence over manually specified authentication headers. With Anonymous, a manually specified <code>Authorization</code> header can be used. Invalid headers cause an error.</p>
 <p>Cookies are kept across pages of the same API execution. They are not carried over to another execution or another connection.</p>
 <p>OAuth tokens are renewed according to <code>expires_in</code> in the response. If the JWT <code>exp</code> can also be read, the earlier expiration is used and the token is renewed just before it expires. If the expiration cannot be determined from either, the token is not cached for a fixed time and is obtained again.</p>
 <p>For incremental retrieval by date and time with Web API, see <a href="../mappingsource/#webapiincremental">Incremental retrieval in mapping source</a>.</p>

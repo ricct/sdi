@@ -2723,7 +2723,6 @@
 <p>For files that arrive during failover, see <a href="../schedulefiletrigger/#recovery">File trigger limitations and recovery</a>.</p>
 <h2 id="managementkeys">Management keys</h2>
 <p>When a cluster uses the same config folder, select the customer-managed key and register the same key on all machines. Copying only the settings files in the shared folder does not replace key registration on each machine.</p>
-<p>Use the same version of SDI on all nodes. A config folder newly created in Ver 26.12.20 or later cannot be used in Ver 26.12.17 or earlier (<a href="../systemsetting/#encryption">Encryption method for credentials</a>).</p>
 <p>Register the key in Studio on each machine. Before changing the key, stop all Workers and CLI executions, save the change on one machine, and then register and confirm the same key on the remaining machines. Resume operation after checking all nodes. See also <a href="../systemsetting/#managementkeys">Management key settings</a>.</p>
 
 

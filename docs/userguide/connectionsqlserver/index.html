@@ -987,7 +987,7 @@
   <a href="#sql-server-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SQL Server Connection String
+        Connection String
       
     </span>
   </a>
@@ -2579,7 +2579,7 @@
   <a href="#sql-server-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SQL Server Connection String
+        Connection String
       
     </span>
   </a>
@@ -2606,12 +2606,12 @@
 <!-- V26.12 -->
 <h1 id="sql-server-azure-synapse-connection-configuration">SQL Server / Azure Synapse connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>To connect to SQL Server or Azure Synapse directly, select "Local Database" as the location and "SQLServer" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
-<p>Select the connection method in "Connection Type" from the following three.</p>
+<p>To connect to SQL Server or Azure Synapse directly, select "Direct Connection" as the connection type and "SQL Server" as the database type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>In "Connection Method", select one of the following three.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Type</th>
+<th style="text-align: left;">Connection Method</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -2625,7 +2625,7 @@
 <td style="text-align: left;">Connects with Windows credentials.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#sql-server-connection-string">SQL Server Connection String</a></td>
+<td style="text-align: left;"><a href="#sql-server-connection-string">Connection String</a></td>
 <td style="text-align: left;">Connects by entering a connection string directly.</td>
 </tr>
 </tbody>
@@ -2653,17 +2653,17 @@
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Connection Method</td>
 <td style="text-align: left;">Select "SQL Server Authentication".</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">SQL Server Host</td>
+<td style="text-align: left;">Host</td>
 <td style="text-align: left;">Enter the SQL Server host name. To specify a named instance or a port number, use the format <code>hostname\instancename</code> or <code>hostname,port</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Database Name</td>
 <td style="text-align: left;">Enter the name of the database to connect to.</td>
 </tr>
 <tr>
@@ -2692,17 +2692,17 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Connection Method</td>
 <td style="text-align: left;">Select "Windows Authentication".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">SQL Server Host</td>
+<td style="text-align: left;">Host</td>
 <td style="text-align: left;">Enter the SQL Server host name.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Database</td>
+<td style="text-align: left;">Database Name</td>
 <td style="text-align: left;">Enter the name of the database to connect to.</td>
 </tr>
 </tbody>
@@ -2712,9 +2712,9 @@
 <p>The connection uses the Windows account of the process doing the work: the user who started Studio for a connection test in Studio, and the account that runs the Worker Agent Windows service for mapping execution. Grant both accounts access to SQL Server.</p>
 </div>
 <p>"Default Schema" and "Enable Transactions" are the same as in <a href="#sql-server-authentication">SQL Server Authentication</a>.</p>
-<h2 id="sql-server-connection-string">SQL Server Connection String</h2>
+<h2 id="sql-server-connection-string">Connection String</h2>
 <p>SDI connects to SQL Server by using System.Data.SqlClient. With this method, you enter a SqlConnection connection string directly.</p>
-<p><img alt="SQL Server connection: SQL Server Connection String" src="../img/connection_sqlserver_connectionstring.png" /></p>
+<p><img alt="SQL Server connection: Connection String" src="../img/connection_sqlserver_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2726,12 +2726,12 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
-<td style="text-align: left;">Select "SQL Server Connection String".</td>
+<td style="text-align: left;">Connection Method</td>
+<td style="text-align: left;">Select "Connection String".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">SQL Server Connection String</td>
+<td style="text-align: left;">Connection String</td>
 <td style="text-align: left;">Enter the connection string. An example (<code>Data Source=mssqlhost;Initial Catalog=sample;</code>) is shown in the input field.</td>
 </tr>
 </tbody>

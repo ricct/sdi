@@ -2740,7 +2740,7 @@
 </tr>
 </tbody>
 </table>
-<p>The exported file does not include credentials such as passwords, connection strings, API keys and tokens. For request headers of Web API input mappings, only the names are kept, and values other than <code>Accept</code>, <code>Content-Type</code>, <code>Accept-Language</code> and <code>Accept-Encoding</code> are emptied. Export does not change the settings, so the agents do not need to be stopped.</p>
+<p>The exported file does not include credentials such as passwords, connection strings, API keys and tokens. It also does not include the following values saved in connection settings: an Oracle wallet ("Encrypted in SDI"), the contents and passphrase of an SFTP private key, and the credential contents of AWS S3, OCI Object Storage and Google Cloud Storage ("Enter Contents"). For request headers of Web API input mappings, only the names are kept, and values other than <code>Accept</code>, <code>Content-Type</code>, <code>Accept-Language</code> and <code>Accept-Encoding</code> are emptied. Export does not change the settings, so the agents do not need to be stopped.</p>
 <p>If a setting cannot be read, the export is canceled, and the message shows the environment, the setting concerned (type and name) and the cause. Fix the setting and export again.</p>
 <h2 id="import">Import Configurations</h2>
 <p>When you select a <code>.sdipackage</code> file with "Import Configurations", the result of comparing it with the destination's settings is shown. Check the contents and select the settings to apply.</p>
@@ -2866,6 +2866,41 @@
 <p><strong>After the import</strong></p>
 <p>The completion screen shows the destination and the number of imported items. If an automatic backup was created before applying, the backup location before the import is shown below it with the full path.</p>
 <p>If there are items that need input, such as passwords or connection strings, a list of items that need attention is shown. Open each setting with "Edit" and enter them. Until they are entered, processing that uses the setting may fail.</p>
+<p>If you newly import a connection saved in one of the following ways, you need to enter the credentials again.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Connection</th>
+<th style="text-align: left;">Items to enter again</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Oracle: "Encrypted in SDI" of Cloud Wallet</td>
+<td style="text-align: left;">Wallet ZIP file</td>
+</tr>
+<tr>
+<td style="text-align: left;">SFTP: "Enter Contents" of the private key</td>
+<td style="text-align: left;">Private key contents, and the passphrase (if it was set)</td>
+</tr>
+<tr>
+<td style="text-align: left;">AWS S3: "Enter Contents"</td>
+<td style="text-align: left;">Credentials file contents</td>
+</tr>
+<tr>
+<td style="text-align: left;">OCI Object Storage: "Enter Contents"</td>
+<td style="text-align: left;">Configuration file contents and private key (PEM)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google Cloud Storage: "Enter Contents"</td>
+<td style="text-align: left;">Service account JSON</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To import connections that use "ZIP File" or "Encrypted in SDI" of Cloud Wallet, or "Enter Contents", the destination SDI must also be Ver 26.12.20 or later.</p>
+</div>
 <p>For connections that need input, a warning remains in the connection list even after Studio is restarted. Hover the mouse over the name to see the required items. The warning disappears when you enter them and save.</p>
 <h2 id="backup">Create Backup</h2>
 <p><img alt="Create Backup" src="../img/settings_backup.png" /></p>

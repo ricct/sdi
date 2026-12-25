@@ -1060,7 +1060,7 @@
   <a href="#db2-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connection String
+        DB2 Connection String
       
     </span>
   </a>
@@ -2557,7 +2557,7 @@
   <a href="#db2-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connection String
+        DB2 Connection String
       
     </span>
   </a>
@@ -2584,12 +2584,12 @@
 <!-- V26.12 -->
 <h1 id="db2-connection-configuration">DB2 connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>To connect to DB2 directly, select "Direct Connection" as the connection type and "DB2" as the database type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
-<p>In "Connection Method", select one of the following two.</p>
+<p>To connect to DB2 directly, select "Local Database" as the location and "DB2" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>Select the connection method in "Connection Type" from the following two.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Method</th>
+<th style="text-align: left;">Connection Type</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -2599,7 +2599,7 @@
 <td style="text-align: left;">Connects by specifying the host name, port number and database name.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#db2-connection-string">Connection String</a></td>
+<td style="text-align: left;"><a href="#db2-connection-string">DB2 Connection String</a></td>
 <td style="text-align: left;">Connects by entering a connection string directly.</td>
 </tr>
 </tbody>
@@ -2622,27 +2622,27 @@
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Password</td>
+<td style="text-align: left;">User Password</td>
 <td style="text-align: left;">Enter the password for logging in to DB2.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Method</td>
+<td style="text-align: left;">Connection Type</td>
 <td style="text-align: left;">Select "Basic".</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Host</td>
+<td style="text-align: left;">DB2 Host</td>
 <td style="text-align: left;">Enter the host name or IP address of the DB2 server.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Port</td>
+<td style="text-align: left;">DB2 Port</td>
 <td style="text-align: left;">Enter the DB2 port number. The default is <code>25000</code>. Change it to match your environment.</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">Database Name</td>
+<td style="text-align: left;">Database</td>
 <td style="text-align: left;">Enter the name of the database to connect to.</td>
 </tr>
 <tr>
@@ -2657,9 +2657,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="db2-connection-string">Connection String</h2>
+<h2 id="db2-connection-string">DB2 Connection String</h2>
 <p>SDI connects to DB2 by using IBM.Data.DB2 (IBM Data Server Provider for .NET). With this method, you enter a DB2Connection connection string directly.</p>
-<p><img alt="DB2 connection: Connection String" src="../img/connection_db2_connectionstring.png" /></p>
+<p><img alt="DB2 connection: DB2 Connection String" src="../img/connection_db2_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2671,21 +2671,21 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Method</td>
-<td style="text-align: left;">Select "Connection String".</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Select "DB2 Connection String".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Connection String</td>
+<td style="text-align: left;">DB2 Connection String</td>
 <td style="text-align: left;">Enter the connection string. An example (<code>Server=db2host:25000;Database=sample;CurrentSchema=user1</code>) is shown in the input field. To specify the current schema, include <code>CurrentSchema</code> in the connection string.<br>Reference: <a href="https://www.ibm.com/docs/en/db2/11.5?topic=properties-connectionstring" target="_blank">DB2Connection.ConnectionString property</a></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Do not include the user name and password in the connection string. Enter them in "User ID" and "Password". SDI adds the user name and password in front of the connection string you enter.</p>
+<p>Do not include the user name and password in the connection string. Enter them in "User ID" and "User Password". SDI adds the user name and password in front of the connection string you enter.</p>
 </div>
-<p>"User ID", "Password", "Default Schema" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>. However, Default Schema is not set as the current schema.</p>
+<p>"User ID", "User Password", "Default Schema" and "Enable Transactions" are the same as in <a href="#basic">Basic</a>. However, Default Schema is not set as the current schema.</p>
 
 
 

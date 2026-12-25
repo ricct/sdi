@@ -3083,33 +3083,6 @@
 </tr>
 </tbody>
 </table>
-<h4 id="mail-behavior">Attachments and sending</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Situation</th>
-<th style="text-align: left;">Behavior</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">No output file was created</td>
-<td style="text-align: left;">The mail is sent without the output file. For "Processor On Nodata", if "Do not send mail while have the same export file" is on and there was no output last time either, the mail is not sent.</td>
-</tr>
-<tr>
-<td style="text-align: left;">The output file cannot be attached, or the compress password cannot be decrypted</td>
-<td style="text-align: left;">The mail is not sent. The uncompressed file is not sent instead.</td>
-</tr>
-<tr>
-<td style="text-align: left;">Preparing or sending the mail failed</td>
-<td style="text-align: left;">The transfer result does not change and subsequent processing continues. If the transfer succeeded, the status in the execution log is Warning. The mail is not resent automatically.</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition warning">
-<p class="admonition-title">Sending the mail again</p>
-<p>"Do not send mail while have the same export file" compares the output with the previous output. If the output is the same, the mail is not sent, even if the previous mail did not arrive.<br>Before you run the mapping again to resend the mail, make sure that the same output can be reproduced and that data will not be transferred twice. Then turn off this option temporarily, run the mapping again, and turn the option back on. With incremental retrieval, running the mapping again may not retrieve the same data.</p>
-</div>
 <h4 id="mail-password-visibility">ZIP password visibility</h4>
 <p>"Show" next to the compress password shows or hides the input. It is hidden initially and returns to hidden when the screen is closed.</p>
 <p>If <a href="../studioauthentication/">Studio authentication</a> is enabled, you enter the Studio authentication password each time you show it. If you cancel the confirmation, the ZIP password stays hidden.</p>

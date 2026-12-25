@@ -1189,7 +1189,7 @@
   <a href="#jwt-pem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic settings and JWT (PEM Key)
+        Basic settings and JWT Bearer Token (Private PEM)
       
     </span>
   </a>
@@ -1200,7 +1200,7 @@
   <a href="#jwt-certificate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JWT (Certificate)
+        JWT Bearer Token (Certificate)
       
     </span>
   </a>
@@ -2557,7 +2557,7 @@
   <a href="#jwt-pem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Basic settings and JWT (PEM Key)
+        Basic settings and JWT Bearer Token (Private PEM)
       
     </span>
   </a>
@@ -2568,7 +2568,7 @@
   <a href="#jwt-certificate" class="md-nav__link">
     <span class="md-ellipsis">
       
-        JWT (Certificate)
+        JWT Bearer Token (Certificate)
       
     </span>
   </a>
@@ -2607,7 +2607,7 @@
 <h1 id="salesforce-connection-configuration">Salesforce connection configuration</h1>
 <h2 id="overview">Overview</h2>
 <p>These settings connect SDI to Salesforce. After you register the information required for authentication, SDI can retrieve and update data through the Salesforce API.</p>
-<p>Select "SaaS" as the connection type and "Salesforce" as the service in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>Select "SaaS" as the location and "Salesforce" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
 <p>Select the authentication method in "Authentication" from the following three.</p>
 <table>
 <thead>
@@ -2618,11 +2618,11 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#jwt-pem">JWT (PEM Key)</a></td>
+<td style="text-align: left;"><a href="#jwt-pem">JWT Bearer Token (Private PEM)</a></td>
 <td style="text-align: left;">Signs a JWT with a private key (PEM) and obtains an access token.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#jwt-certificate">JWT (Certificate)</a></td>
+<td style="text-align: left;"><a href="#jwt-certificate">JWT Bearer Token (Certificate)</a></td>
 <td style="text-align: left;">Signs a JWT with a certificate file (.pfx / .p12) and obtains an access token.</td>
 </tr>
 <tr>
@@ -2632,9 +2632,9 @@
 </tbody>
 </table>
 <p>For every method, a Connected App must be created in Salesforce beforehand.</p>
-<h2 id="jwt-pem">Basic settings and JWT (PEM Key)</h2>
+<h2 id="jwt-pem">Basic settings and JWT Bearer Token (Private PEM)</h2>
 <p>Signs a JWT with a private key (PEM) and obtains an access token as the specified user. Because the user's password is not used, this method is suitable for server-to-server integration.</p>
-<p><img alt="Salesforce connection: JWT (PEM Key)" src="../img/connection_salesforce1.png" /></p>
+<p><img alt="Salesforce connection: JWT Bearer Token (Private PEM)" src="../img/connection_salesforce1.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2646,28 +2646,28 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Location</td>
 <td style="text-align: left;">Select "SaaS".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Service</td>
+<td style="text-align: left;">Data Type</td>
 <td style="text-align: left;">Select "Salesforce".</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Authentication Domain</td>
+<td style="text-align: left;">Auth domain</td>
 <td style="text-align: left;">Enter the domain used for authentication. The default is <code>login.salesforce.com</code>.<br>Production: <code>login.salesforce.com</code><br>Sandbox: <code>test.salesforce.com</code><br>My Domain: the login domain of your organization. For example, for <code>https://MyDomainName.my.salesforce.com</code>, enter <code>MyDomainName.my.salesforce.com</code>.<br>Enter only the domain name, without <code>https://</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
 <td style="text-align: left;">API Version</td>
-<td style="text-align: left;">Enter the Salesforce API version to use. The default for a new connection is <code>68.0</code>. Normally you do not need to change it. Existing connections keep using the saved version.</td>
+<td style="text-align: left;">Enter the Salesforce API version to use. The default is <code>61.0</code>. Normally you do not need to change it.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">Authentication</td>
-<td style="text-align: left;">Select "JWT (PEM Key)".</td>
+<td style="text-align: left;">Select "JWT Bearer Token (Private PEM)".</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
@@ -2681,13 +2681,13 @@
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
-<td style="text-align: left;">Private Key (PEM)</td>
+<td style="text-align: left;">Private key PEM</td>
 <td style="text-align: left;">Paste the private key (PEM format) used to sign the JWT. Specify the private key that pairs with the certificate registered in the Connected App.<br>The content is masked with <code>*</code>. To check it, turn on "Show passwords and secrets". The private key is stored encrypted.</td>
 </tr>
 <tr>
 <td style="text-align: left;">9</td>
-<td style="text-align: left;">Paste Key</td>
-<td style="text-align: left;">Replaces the content of "Private Key (PEM)" with the content of the clipboard.</td>
+<td style="text-align: left;">Paste key</td>
+<td style="text-align: left;">Replaces the content of "Private key PEM" with the content of the clipboard.</td>
 </tr>
 <tr>
 <td style="text-align: left;">10</td>
@@ -2696,10 +2696,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="jwt-certificate">JWT (Certificate)</h2>
+<h2 id="jwt-certificate">JWT Bearer Token (Certificate)</h2>
 <p>Signs a JWT with a certificate file and obtains an access token as the specified user. Because the user's password is not used, this method is suitable for server-to-server integration.</p>
-<p>"Authentication Domain" and "API Version" are the same as in <a href="#jwt-pem">JWT (PEM Key)</a>.</p>
-<p><img alt="Salesforce connection: JWT (Certificate)" src="../img/connection_salesforce3.png" /></p>
+<p>"Auth domain" and "API Version" are the same as in <a href="#jwt-pem">JWT Bearer Token (Private PEM)</a>.</p>
+<p><img alt="Salesforce connection: JWT Bearer Token (Certificate)" src="../img/connection_salesforce3.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2712,7 +2712,7 @@
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">Authentication</td>
-<td style="text-align: left;">Select "JWT (Certificate)".</td>
+<td style="text-align: left;">Select "JWT Bearer Token (Certificate)".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -2726,19 +2726,19 @@
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Certificate File (.pfx / .p12 / .crt)</td>
+<td style="text-align: left;">Certificate file (.pfx / .p12 / .crt)</td>
 <td style="text-align: left;">Specify the certificate file used to sign the JWT. Click "..." to select a file.<br>Specify a .pfx / .p12 file that contains the private key. A .crt file contains only the public key, not the private key, so it cannot be used for signing.<br>The corresponding certificate must be registered in the Connected App.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Certificate Password (.pfx / .p12)</td>
+<td style="text-align: left;">Certificate password (for .pfx/.p12)</td>
 <td style="text-align: left;">Enter the password of the .pfx / .p12 file. Leave it blank if there is no password.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="client-credentials">Client Credentials</h2>
 <p>Obtains an access token as the application rather than as a user, and accesses the Salesforce API. In the Connected App in Salesforce, the Client Credentials Flow must be enabled and a run-as user must be set.</p>
-<p>"Authentication Domain" and "API Version" are the same as in <a href="#jwt-pem">JWT (PEM Key)</a>. With Client Credentials, specify your My Domain as the Authentication Domain.</p>
+<p>"Auth domain" and "API Version" are the same as in <a href="#jwt-pem">JWT Bearer Token (Private PEM)</a>. With Client Credentials, specify your My Domain as the Auth domain.</p>
 <p><img alt="Salesforce connection: Client Credentials" src="../img/connection_salesforce4.png" /></p>
 <table>
 <thead>
@@ -2761,7 +2761,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Consumer Secret</td>
+<td style="text-align: left;">Consumer secret</td>
 <td style="text-align: left;">Enter the consumer secret (Client Secret) of the Connected App.</td>
 </tr>
 </tbody>

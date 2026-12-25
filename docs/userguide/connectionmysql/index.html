@@ -993,7 +993,7 @@
   <a href="#standard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Standard (TCP/IP)
+        Standard(TCP/IP)
       
     </span>
   </a>
@@ -1004,7 +1004,7 @@
   <a href="#mysql-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connection String
+        MySQL Connection String
       
     </span>
   </a>
@@ -2546,7 +2546,7 @@
   <a href="#standard" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Standard (TCP/IP)
+        Standard(TCP/IP)
       
     </span>
   </a>
@@ -2557,7 +2557,7 @@
   <a href="#mysql-connection-string" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connection String
+        MySQL Connection String
       
     </span>
   </a>
@@ -2584,28 +2584,28 @@
 <!-- V26.12 -->
 <h1 id="mysql-connection-configuration">MySQL connection configuration</h1>
 <h2 id="overview">Overview</h2>
-<p>To connect to MySQL directly, select "Direct Connection" as the connection type and "MySQL" as the database type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
-<p>In "Connection Method", select one of the following two.</p>
+<p>To connect to MySQL directly, select "Local Database" as the location and "MySQL" as the data type in <a href="../connection/">Connection configuration</a>, and fill in the "Connection" area.</p>
+<p>Select the connection method in "Connection Type" from the following two.</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Connection Method</th>
+<th style="text-align: left;">Connection Type</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><a href="#standard">Standard (TCP/IP)</a></td>
+<td style="text-align: left;"><a href="#standard">Standard(TCP/IP)</a></td>
 <td style="text-align: left;">Connects by specifying the host name, port number and database name.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><a href="#mysql-connection-string">Connection String</a></td>
+<td style="text-align: left;"><a href="#mysql-connection-string">MySQL Connection String</a></td>
 <td style="text-align: left;">Connects by entering a connection string directly.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="standard">Standard (TCP/IP)</h2>
-<p><img alt="MySQL connection: Standard (TCP/IP)" src="../img/connection_mysql_standard.png" /></p>
+<h2 id="standard">Standard(TCP/IP)</h2>
+<p><img alt="MySQL connection: Standard(TCP/IP)" src="../img/connection_mysql_standard.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2627,22 +2627,22 @@
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Connection Method</td>
-<td style="text-align: left;">Select "Standard (TCP/IP)".</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Select "Standard(TCP/IP)".</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">Host</td>
+<td style="text-align: left;">MySQL Host</td>
 <td style="text-align: left;">Enter the host name or IP address of the MySQL server.</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Port</td>
+<td style="text-align: left;">MySQL Port</td>
 <td style="text-align: left;">Enter the MySQL port number. The default is <code>3306</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">Database Name</td>
+<td style="text-align: left;">Database</td>
 <td style="text-align: left;">Enter the name of the database to connect to.</td>
 </tr>
 <tr>
@@ -2657,9 +2657,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="mysql-connection-string">Connection String</h2>
+<h2 id="mysql-connection-string">MySQL Connection String</h2>
 <p>SDI connects to MySQL by using MySql.Data (Connector/NET). With this method, you enter a MySqlConnection connection string directly.</p>
-<p><img alt="MySQL connection: Connection String" src="../img/connection_mysql_connectionstring.png" /></p>
+<p><img alt="MySQL connection: MySQL Connection String" src="../img/connection_mysql_connectionstring.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2671,12 +2671,12 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Connection Method</td>
-<td style="text-align: left;">Select "Connection String".</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Select "MySQL Connection String".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Connection String</td>
+<td style="text-align: left;">MySQL Connection String</td>
 <td style="text-align: left;">Enter the connection string. An example (<code>Server=mysqlhost; Port=3306;Database=sample;</code>) is shown in the input field.<br>Reference: <a href="https://dev.mysql.com/doc/connector-net/en/connector-net-connections-string.html" target="_blank">Creating a Connector/NET Connection String</a></td>
 </tr>
 </tbody>
@@ -2685,7 +2685,7 @@
 <p class="admonition-title">Warning</p>
 <p>Do not include the user name and password in the connection string. Enter them in "User ID" and "Password". SDI adds the user name and password in front of the connection string you enter.</p>
 </div>
-<p>"User ID", "Password", "Default Schema" and "Enable Transactions" are the same as in <a href="#standard">Standard (TCP/IP)</a>.</p>
+<p>"User ID", "Password", "Default Schema" and "Enable Transactions" are the same as in <a href="#standard">Standard(TCP/IP)</a>.</p>
 
 
 

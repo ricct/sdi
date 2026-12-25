@@ -2563,7 +2563,7 @@
 <h1 id="remote-database-connection-configuration">Remote database connection configuration</h1>
 <h2 id="overview">Overview</h2>
 <p>SDI can connect to a database on another network through the SDI Gateway Service (see <a href="../optionservices/#gateway">Optional Services</a>).</p>
-<p>Select "Remote Database (Via SDI Gateway Service)" as the location in <a href="../connection/">Connection configuration</a>, select the data type of the destination, and fill in the "Connection" area.</p>
+<p>Select "Remote Database (via SDI Gateway Service)" as the connection type in <a href="../connection/">Connection configuration</a>, select the database type of the destination, and fill in the "Connection" area.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The SDI Gateway Service must be installed and the connection string configured beforehand. For the procedure, see <a href="../../start/configservice/">SDI Gateway Service configuration</a>.</p>
@@ -2581,38 +2581,38 @@
 <tbody>
 <tr>
 <td style="text-align: left;">1</td>
-<td style="text-align: left;">Location</td>
-<td style="text-align: left;">Select "Remote Database (Via SDI Gateway Service)".</td>
+<td style="text-align: left;">Connection Type</td>
+<td style="text-align: left;">Select "Remote Database (via SDI Gateway Service)".</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;">Data Type</td>
-<td style="text-align: left;">Select the type of the destination database from Oracle, SQLServer, MySQL and PostgreSQL.</td>
+<td style="text-align: left;">Database Type</td>
+<td style="text-align: left;">Select the type of the destination database from Oracle, SQL Server, MySQL and PostgreSQL.</td>
 </tr>
 <tr>
 <td style="text-align: left;">3</td>
-<td style="text-align: left;">Endpoint Address</td>
-<td style="text-align: left;">Enter the endpoint address of the SDI Gateway Service.</td>
+<td style="text-align: left;">Endpoint URL</td>
+<td style="text-align: left;">Enter the endpoint URL of the SDI Gateway Service.</td>
 </tr>
 <tr>
 <td style="text-align: left;">4</td>
-<td style="text-align: left;">User Authentication Method</td>
-<td style="text-align: left;">Select the user authentication method.<br>None: No user authentication<br>Basic: Enter "userId" and "userPassword".<br>UserPsk: Enter "userId" and "userPsk" (pre-shared key).</td>
+<td style="text-align: left;">User Authentication</td>
+<td style="text-align: left;">Select the user authentication method.<br>None: No user authentication<br>Basic: Enter "User ID" and "Password".<br>UserPsk: Enter "User ID" and "User PSK" (pre-shared key).</td>
 </tr>
 <tr>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">Application Authentication Method</td>
-<td style="text-align: left;">Select the application authentication method.<br>None: No application authentication<br>ApplicationPsk: Enter "ApplicationId" and "ApplicationPsk" (pre-shared key).</td>
+<td style="text-align: left;">Application Authentication</td>
+<td style="text-align: left;">Select the application authentication method.<br>None: No application authentication<br>ApplicationPsk: Enter "Application ID" and "Application PSK" (pre-shared key).</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;">ConnectionString</td>
+<td style="text-align: left;">Connection String</td>
 <td style="text-align: left;">Enter the name of the connection string configured on the SDI Gateway Service.</td>
 </tr>
 <tr>
 <td style="text-align: left;">7</td>
 <td style="text-align: left;">Network Data Encryption</td>
-<td style="text-align: left;">Specifies whether to encrypt the data sent between SDI and the SDI Gateway Service.<br>Effective only when the Endpoint Address is <code>http</code>. With <code>https</code>, the data is encrypted by SSL/TLS, so this setting is not used.</td>
+<td style="text-align: left;">Specifies whether to encrypt the data sent between SDI and the SDI Gateway Service.<br>Effective only when the Endpoint URL is <code>http</code>. With <code>https</code>, the data is encrypted by SSL/TLS, so this setting is not used.</td>
 </tr>
 <tr>
 <td style="text-align: left;">8</td>
